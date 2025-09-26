@@ -1,3 +1,99 @@
 @import 'tailwindcss';
 @plugin '@tailwindcss/forms';
 @plugin '@tailwindcss/typography';
+
+:root {
+    --pri: #7b2c3a;
+    --sec: #4b2e83;
+    --ter: #1c2a3a;
+    --text: #fff;
+    --width: min(88vw, 1200px);
+    --sShadow: 4px 4px 5px #3332;
+    --sShadow2: 4px 4px 5px #ffffff60;
+    --gap: 50px;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+::-webkit-scrollbar {
+	width: 8px;
+}
+
+::-webkit-scrollbar-thumb {
+	background-color: var(--sec);
+    border-radius: 100vmax;
+}
+
+body {
+    min-height: 100vh;
+    font-family: cursive;
+    color: var(--text);
+    overflow-x: hidden;
+    background: linear-gradient(45deg, var(--pri), var(--sec), var(--ter));
+    background-repeat: no-repeat;
+    background-size: 400% 400%;
+    animation: animate-bg 10s infinite ease-in-out;
+    animation-direction: alternate;
+}
+
+/* Navigation */
+nav li, .li {
+    position: relative;
+    cursor: pointer;
+}
+
+nav li::before, .li::before {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    width: 0%;
+    height: 3px;
+    border-radius: 100vmax;
+    background-color: #fff4;
+    transition: 150ms ease-in-out;
+}
+
+nav li:hover::before, .li:hover::before {
+    width: 100%;
+}
+
+/* Card */
+.card {
+    border-radius: 10px;
+    background-color: #fff3;
+    backdrop-filter: blur(10px);
+    border: 2px solid #fff4;
+}
+
+/* Buttons */
+.btn {
+    background-color: #fff3;
+    backdrop-filter: blur(10px);
+    border: 2px solid transparent;
+    border-radius: 100vmax;
+    color: var(--text);
+    padding: 5px 12px;
+    cursor: pointer;
+    transition: 150ms ease-in-out;
+}
+
+.btn:active {
+    scale: .97;
+}
+
+.btn:hover {
+    background-color: transparent;
+    backdrop-filter: blur(0);
+    border: 2px solid #fff4;
+}
+
+/* Keyframes */
+@keyframes animate-bg {
+    0% {background-position: 0% 50%;}
+    25% {background-position: 25% 50%;}
+    50% {background-position: 50% 50%;}
+    75% {background-position: 75% 50%;}
+    100% {background-position: 100% 50%;}
+}
