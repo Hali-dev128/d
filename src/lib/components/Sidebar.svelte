@@ -71,6 +71,8 @@
     }
 
     @media (max-width: 810px) {
-        
+        nav {
+			width: 100%;
+		}
     }
 </style>
